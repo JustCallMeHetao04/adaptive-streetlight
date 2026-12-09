@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include "LED.h"
+#include "ADC.h"
+#include "time_tracker.h"
 
 struct demo_direction TRISHbits;
 struct demo_latch LATHbits;
-uint8_t hour;
+volatile uint8_t hour;
+uint8_t min_day_brightness = 80;
 
 int main(void)
 {
@@ -11,9 +14,9 @@ int main(void)
         const char *time;
         uint8_t hour, light, expected;
     } samples[] = {
-        {"17:00", 17, 90, 0}, {"18:00", 18, 35, 1}, {"18:05", 18, 60, 1},
-        {"00:59", 0, 20, 1}, {"01:00", 1, 20, 0}, {"04:59", 4, 20, 0},
-        {"05:00", 5, 20, 1}, {"06:00", 6, 80, 1}, {"06:05", 6, 81, 0}
+        {"17:00", 17, 90, 0}, {"18:00", 18, 5, 1}, {"18:05", 18, 60, 1},
+        {"00:59", 0, 5, 1}, {"01:00", 1, 5, 0}, {"04:59", 4, 5, 0},
+        {"05:00", 5, 5, 1}, {"06:00", 6, 80, 1}, {"06:05", 6, 81, 0}
     };
     LED_init();
     puts("Time   Light   Lamp");

@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "LED.h"
+#include "ADC.h"
 #include "time_tracker.h"
 
 #define LAMP_TRIS   TRISHbits.TRISH3
@@ -14,9 +15,6 @@ static inline bool in_quiet_hours(uint8_t h)
 {
     return (h >= QUIET_START_HOUR) && (h < QUIET_END_HOUR);
 }
-
-#define LAMP_ON_THRESHOLD   40u    // darker than this -> turn ON
-#define LAMP_OFF_THRESHOLD  80u   // brighter than this -> turn OFF
 
 static bool lamp_is_on = false;
 
@@ -42,11 +40,11 @@ void LED_update(uint8_t light_level)
 
     /* LDR */
     if (!lamp_is_on) {
-        if (light_level < LAMP_ON_THRESHOLD) {
+        if (light_level < max_night_brightness) {
             lamp_apply(true);
         }
     } else {
-        if (light_level > LAMP_OFF_THRESHOLD) {
+        if (light_level > min_day_brightness) {
             lamp_apply(false);
         }
     }
