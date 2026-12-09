@@ -35,4 +35,4 @@ cc -std=c99 -Ifirmware -Idemo/include firmware/LED.c demo/evening.c -o evening
 
 ## Project credits
 
-Developed for the ME3-HECM Mini Project by SuperAwesomeTeam. The integrated firmware includes contributions from William He and Elrige13579. William He contributed the lamp-control module used in the desktop demonstration.
+We developed this project together as a team for the Embedded C module at Imperial College London.
